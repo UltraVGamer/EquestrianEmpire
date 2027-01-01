@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Equestrian Empire</title>
+<meta name="claude:search" content="A classic 2010-style server website for the Equestrian Empire Discord and Minecraft SMP for My Little Pony fans, in light blue, turquoise and deep blue over a scrolling voxel landscape. It has a top bar, launch countdown, SMP details, Discord info and numbered short rules.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--sky:#a8e4ff;--sky2:#e3f8ff;--far:#6fd8d4;--mid:#1fb5b8;--near:#0d4f8c;--paper:#fff;--page:#e9f7fc;--ink:#12345a;--cell:#e2f5fb;--link:#0a67b5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--sky:#031032;--sky2:#0b3a66;--far:#0f5a74;--mid:#0b3f63;--near:#041a3d;--paper:#0d2a55;--page:#081d40;--ink:#def6ff;--cell:#143a6b;--link:#7fe8ff}}
+:root[data-theme=dark]{color-scheme:dark;--sky:#031032;--sky2:#0b3a66;--far:#0f5a74;--mid:#0b3f63;--near:#041a3d;--paper:#0d2a55;--page:#081d40;--ink:#def6ff;--cell:#143a6b;--link:#7fe8ff}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 45px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#a8e4ff;color:var(--ink);font:16px/1.7 Verdana,Geneva,sans-serif}
+.bg{position:fixed;inset:-12px;z-index:-2;background:url("Image.jpg") center center / 100% 100% no-repeat;filter:blur(8px);transform:scale(1.03)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);z-index:11;background:#06366b}
+a{color:var(--link)}
+.wrap{max-width:720px;margin:12px auto;background:var(--page);border:1px solid #06366b;box-shadow:0 0 24px #02163a99}
+.top{position:sticky;top:env(safe-area-inset-top,0);z-index:10;display:flex;justify-content:center;flex-wrap:wrap;background:linear-gradient(#4fb4ee,#1a7cc9 49%,#0a5fa8 50%,#0d6fbd);border-bottom:1px solid #043a6e}
+.top a{padding:9px 18px;color:#fff;font-weight:700;text-decoration:none;text-shadow:0 -1px #0008;border-right:1px solid #ffffff40}
+.top a:hover,.top a[aria-current]{background:linear-gradient(#8ff5ee,#2fd0cc 49%,#12b3b5 50%,#2cc9c6)}
+header{text-align:center;color:#fff;padding:30px 10px;background:linear-gradient(135deg,#7fd6fb,#17b3bd 45%,#0a3a7a)}
+h1{margin:0;font:italic 800 clamp(34px,8vw,62px)/1.1 "Exo 2","Trebuchet MS",sans-serif;text-shadow:0 2px 3px #0009,0 0 18px #7ff}
+header p{margin:4px;font-weight:700;text-shadow:1px 1px 2px #000}
+.status{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;align-items:center;padding:10px;background:var(--cell);border-bottom:1px solid #7cc3e0}
+main{display:block;padding:14px}
+.panel{background:var(--paper);border:1px solid #7cc3e0;border-radius:4px;padding:0 18px 18px;margin-bottom:14px}
+h2{margin:0 -18px 14px;padding:8px 18px;font:700 18px "Trebuchet MS",sans-serif;color:#fff;text-shadow:0 -1px #0008;border-radius:3px 3px 0 0;background:linear-gradient(#3aa8e6,#1174bd 50%,#0a5c9e)}
+.meta{font-size:13px;border-bottom:1px dotted;margin:0 0 8px}
+.btn{display:inline-block;padding:5px 14px;font:700 12px Verdana,sans-serif;color:#fff;text-decoration:none;cursor:pointer;border:1px solid #06707a;border-radius:4px;text-shadow:0 -1px #0007;background:linear-gradient(#5fe6de,#1fbcc0 49%,#0e9aa6 50%,#17adb4);box-shadow:inset 0 1px #fff8}.btn:hover{filter:brightness(1.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px}.grid div{background:var(--cell);border:1px solid #7cc3e0;padding:8px;text-align:center}.grid b{display:block;font:700 19px "Trebuchet MS",sans-serif}
+ol{padding-left:24px}ol li{margin-bottom:6px;padding:8px 10px;background:var(--cell)}
+table{width:100%;border-collapse:collapse}td{padding:8px 10px;border-bottom:1px solid #7cc3e0}td+td{text-align:right;font-weight:700}
+footer{text-align:center;font-size:13px;color:#cfefff;background:#06366b;padding:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+<nav class="top"><a href="#home">Home</a><a href="#smp">SMP</a><a href="#discord">Discord</a><a href="#rules">Rules</a></nav>
+<header><h1>Equestrian Empire</h1><p>EquestrianEmpire.net | MLP Discord and Minecraft SMP</p></header>
+<div class="status"><span><b class="on">24</b> online</span><span><b class="mem">49</b> members</span><a class="btn" href="https://discord.gg/CQnmYNnDsq" target="_blank" rel="noopener">Join our Discord</a></div>
+<main>
+<section data-p="home">
+<div class="panel"><h2 id="until">SMP opens in</h2><div class="grid" id="count"></div></div>
+<div class="panel"><h2>Welcome to Equestrian Empire!</h2><p class="meta">Posted by Staff, January 1st 2027</p><p>Equestrian Empire is an epic and chill community for My Little Pony fans. Make friends, talk about the show and join our Minecraft SMP. Everyone 13 and up is welcome.</p><a class="btn" href="https://discord.gg/CQnmYNnDsq" target="_blank" rel="noopener">Join the Empire</a></div>
+</section>
+<section data-p="smp" hidden>
+<div class="panel"><h2>The SMP</h2><table><tr><td>Starts</td><td>January 5th</td></tr><tr><td>Editions</td><td>Java and Bedrock</td></tr><tr><td>Java version</td><td>1.21.1</td></tr><tr><td>Software</td><td>PaperMC</td></tr><tr><td>Uptime</td><td>24/7</td></tr></table><p>Get the server address in the Discord.</p></div>
+<div class="panel"><h2>Dimensions</h2><div class="grid"><div><b>Overworld</b><span data-d="5">Opens January 5th</span></div><div><b>Nether</b><span data-d="12">Opens January 12th</span></div><div><b>End</b><span data-d="20">Opens January 20th</span></div></div></div>
+</section>
+<section data-p="discord" hidden>
+<div class="panel"><h2>Our Discord</h2><div class="grid"><div><b class="on">24</b>online</div><div><b class="mem">49</b>members</div><div><b>2026</b>founded in December</div></div>
+<p>Invite your friends: <span id="link" style="word-break:break-all">https://discord.gg/CQnmYNnDsq</span></p><a class="btn" href="https://discord.gg/CQnmYNnDsq" target="_blank" rel="noopener">Go to Server</a> <button class="btn" id="copy">Copy invite</button></div>
+</section>
+<section data-p="rules" hidden>
+<div class="panel"><h2>Discord rules</h2><ol><li>No hate, slurs or mockery.</li><li>Treat others well, and stop when asked.</li><li>No adult content, real gore or anything illegal.</li><li>13+ only. Some members are under 18, so act responsibly.</li><li>No spam or AI art.</li><li>Follow Discord’s Terms of Service. Mod and owner decisions are final.</li></ol></div>
+<div class="panel"><h2>SMP rules</h2><ol><li>No griefing or stealing</li><li>PvP only if both players agree.</li><li>Ask before building close to someone.</li><li>Replant shared farms and tidy big holes.</li><li>No hacks, x-ray, bug abuse or lag machines.</li><li>Mild swearing is OK, slurs never are. Roleplay is optional. Don’t pose as others.</li></ol><p>Small slips get a warning first. Serious ones can mean a ban. Full rules are in the Discord.</p></div>
+</section>
+</main>
+<footer>EquestrianEmpire.net, not affiliated with Hasbro or Mojang.</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),pages=['home','smp','discord','rules'];
+function route(){let p=location.hash.slice(1);if(!pages.includes(p))p='home';all('section').forEach(s=>s.hidden=s.dataset.p!==p);all('.top a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',route);route();
+function tick(){const now=new Date(),s=Math.floor((new Date(2027,0,5)-now)/1000);
+if(s>0)$('#count').innerHTML=[[s/86400,'days'],[s/3600%24,'hours'],[s/60%60,'mins'],[s%60,'secs']].map(([v,l])=>`<div><b>${Math.floor(v)}</b>${l}</div>`).join('');
+else{$('#count').innerHTML='';$('#until').textContent='The SMP is open!'}
+all('[data-d]').forEach(e=>{if(now>=new Date(2027,0,+e.dataset.d))e.textContent='Open now'})}
+tick();setInterval(tick,1000);
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#link').textContent);e.target.textContent='Copied!'}catch(err){getSelection().selectAllChildren($('#link'));e.target.textContent='Selected, now copy it'}};
+// Live counts work when this file is hosted on your own website
+async function stats(){try{const d=await(await fetch('https://discord.com/api/v9/invites/CQnmYNnDsq?with_counts=true')).json();if(typeof d.approximate_member_count!=='number')throw 0;
+all('.on').forEach(e=>e.textContent=d.approximate_presence_count);all('.mem').forEach(e=>e.textContent=d.approximate_member_count);}catch(e){}}
+stats();setInterval(stats,60000);
+</script>
+</body>
+</html>
