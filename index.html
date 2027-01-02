@@ -78,7 +78,8 @@
         -------------------------------- */
 
         html {
-            scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 45px);
+            scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px);
+            scroll-behavior: smooth;
         }
 
         body {
@@ -90,6 +91,8 @@
             color: var(--ink);
 
             font: 16px/1.7 Verdana, Geneva, sans-serif;
+
+            transition: background-color 800ms ease;
         }
 
         a {
@@ -99,12 +102,28 @@
         .background {
             position: fixed;
             inset: -12px;
-            z-index: -2;
+            z-index: -1;
 
             background: url("Image.jpg") center / 100% 100% no-repeat;
 
             filter: blur(8px);
             transform: scale(1.03);
+        }
+
+        .scroll-wash {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+
+            background: #fff;
+            opacity: 0;
+            pointer-events: none;
+
+            transition: opacity 800ms ease;
+        }
+
+        body.scrolled .scroll-wash {
+            opacity: 1;
         }
 
         body::before {
@@ -118,6 +137,9 @@
         }
 
         .wrap {
+            position: relative;
+            z-index: 1;
+
             max-width: 720px;
             margin: 12px auto;
 
@@ -125,6 +147,16 @@
             border: 1px solid #06366b;
 
             box-shadow: 0 0 24px #02163a99;
+            transition: background-color 800ms ease, border-color 800ms ease;
+        }
+
+        body.scrolled .wrap {
+            background: #fff;
+            border-color: #e7edf1;
+        }
+
+        body.scrolled {
+            background: #fff;
         }
 
         main {
@@ -156,7 +188,7 @@
         }
 
         .top a {
-            padding: 9px 18px;
+            padding: 15px 22px;
 
             color: #fff;
             font-weight: 700;
@@ -176,12 +208,20 @@
             );
         }
 
+        .top a:hover {
+            filter: saturate(0.72);
+        }
+
+        .top a[aria-current="page"] {
+            filter: none;
+        }
+
         /* --------------------------------
            Header
         -------------------------------- */
 
         header {
-            padding: 30px 10px;
+            padding: 48px 10px;
             text-align: center;
             color: #fff;
 
@@ -290,10 +330,12 @@
             border-radius: 4px;
 
             box-shadow: inset 0 1px #fff8;
+
+            transition: filter 180ms ease;
         }
 
         .btn:hover {
-            filter: brightness(1.12);
+            filter: saturate(0.68);
         }
 
         /* --------------------------------
@@ -351,6 +393,149 @@
         }
 
         /* --------------------------------
+           Community area
+        -------------------------------- */
+
+        .community-area {
+            position: relative;
+            z-index: 1;
+
+            width: 100%;
+            margin: 0;
+            padding: 48px clamp(24px, 3vw, 48px) 64px;
+
+            background: transparent;
+        }
+
+        .community-gap {
+            min-height: 100vh;
+        }
+
+        .community-area > h2 {
+            margin: 0 0 10px;
+            padding: 10px 16px;
+
+            color: #fff;
+            font: 700 20px "Trebuchet MS", sans-serif;
+            text-shadow: 0 -1px #0008;
+
+            background: linear-gradient(
+                #3aa8e6,
+                #1174bd 50%,
+                #0a5c9e
+            );
+
+            border-radius: 4px;
+            box-shadow: 0 2px 6px #02163a33;
+        }
+
+        .community-area > p {
+            margin: 0 0 18px;
+            color: #35566d;
+        }
+
+        .community-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            width: 100%;
+            margin: 24px 0;
+            padding: 24px clamp(16px, 3vw, 40px);
+
+            background: transparent;
+            border: 1px solid #65b3d4;
+            border-radius: 7px;
+            box-shadow: 0 5px 16px #02163a22;
+
+            opacity: 0;
+            transform: translateX(-36px);
+
+            transition:
+                opacity 650ms ease,
+                transform 650ms ease;
+        }
+
+        .community-page:nth-of-type(even) {
+            transform: translateX(36px);
+        }
+
+        .community-page.is-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .community-page h2 {
+            margin: 0 0 12px;
+            padding: 9px 14px;
+
+            color: #fff;
+            font: 700 18px "Trebuchet MS", sans-serif;
+            text-shadow: 0 -1px #0008;
+
+            background: linear-gradient(
+                #53b8e9,
+                #1681c2 50%,
+                #0d639f
+            );
+
+            border-radius: 3px;
+        }
+
+        .community-page p {
+            margin: 0 0 14px;
+            color: #35566d;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .community-card {
+            min-height: 250px;
+            padding: 12px;
+
+            background: linear-gradient(135deg, #fff, #e2f5fb);
+            border: 1px solid #7cc3e0;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px #02163a1a, inset 0 1px #fff;
+        }
+
+        .image-placeholder {
+            position: relative;
+            display: block;
+            width: 100%;
+            min-height: 170px;
+            margin-bottom: 12px;
+            overflow: hidden;
+
+            color: #244f6b;
+            text-align: center;
+            font-size: 13px;
+            object-fit: cover;
+
+            background: #1686c5;
+
+            border: 1px solid #0a5fa8;
+            border-radius: 4px;
+            aspect-ratio: 16 / 10;
+        }
+
+        .community-card b {
+            display: block;
+            margin-bottom: 4px;
+            color: #173f62;
+            font: 700 16px "Trebuchet MS", sans-serif;
+        }
+
+        .community-card span {
+            color: #486679;
+            font-size: 13px;
+        }
+
+        /* --------------------------------
            Footer
         -------------------------------- */
 
@@ -368,6 +553,62 @@
             display: none !important;
         }
 
+        .back-to-top {
+            position: fixed;
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            z-index: 12;
+
+            padding: 7px 14px;
+
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+
+            background: #0a5fa8;
+            border: 1px solid #063f73;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px #02163a55;
+
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translate(-50%, 8px);
+
+            transition:
+                opacity 250ms ease,
+                transform 250ms ease,
+                visibility 250ms ease;
+        }
+
+        body.scrolled .back-to-top {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            animation: gentle-float 4s ease-in-out infinite;
+        }
+
+        .back-to-top:hover {
+            filter: saturate(0.78);
+        }
+
+        .back-to-top:hover,
+        .back-to-top:focus-visible {
+            animation-play-state: paused;
+        }
+
+        @keyframes gentle-float {
+            0%,
+            100% {
+                transform: translate(-50%, 0) rotate(0);
+            }
+
+            50% {
+                transform: translate(calc(-50% + 1px), -2px) rotate(0.4deg);
+            }
+        }
+
         /* --------------------------------
            Smaller screens
         -------------------------------- */
@@ -380,11 +621,51 @@
             }
 
             .top a {
-                padding: 9px 12px;
+                padding: 12px;
+            }
+
+            header {
+                padding: 40px 10px;
             }
 
             main {
                 padding: 10px;
+            }
+
+            .community-area {
+                padding: 88px 14px 44px;
+            }
+
+            .community-page {
+                padding: 14px 10px;
+            }
+
+            .community-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body,
+            .scroll-wash,
+            .wrap,
+            .btn {
+                transition: none;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .community-page {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .back-to-top {
+                animation: none !important;
+                transition: none;
             }
         }
     </style>
@@ -393,8 +674,9 @@
 <body>
 
     <div class="background" aria-hidden="true"></div>
+    <div class="scroll-wash" aria-hidden="true"></div>
 
-    <div class="wrap">
+    <div class="wrap" id="site-top">
 
         <!-- Main navigation -->
         <nav class="top">
@@ -402,6 +684,7 @@
             <a href="#smp">SMP</a>
             <a href="#discord">Discord</a>
             <a href="#rules">Rules</a>
+            <a href="#community">Community</a>
         </nav>
 
         <!-- Website title -->
@@ -595,8 +878,8 @@
                         <li>PvP only if both players agree.</li>
                         <li>Ask before building close to someone.</li>
                         <li>Replant shared farms and tidy big holes.</li>
-                        <li>No hacks, x-ray, bug abuse or lag machines.</li>
-                        <li>Mild swearing is OK, slurs never are. Roleplay is optional. Don’t pose as others.</li>
+                        <li>No hacks, xray, bug abuse or lag machines.</li>
+                        <li>Mild swearing is ok, slurs never are. Roleplay is optional. Don’t pose as others.</li>
                     </ol>
 
                     <p>
@@ -615,6 +898,93 @@
 
     </div>
 
+    <div class="community-gap" aria-hidden="true"></div>
+
+    <section class="community-area" id="community" aria-label="Community">
+        <h2>Community</h2>
+
+        <section class="community-page" id="art">
+            <h2>Art gallery</h2>
+            <div class="community-grid">
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="community-page" id="builds">
+            <h2>Minecraft builds</h2>
+            <div class="community-grid">
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="community-page" id="staff">
+            <h2>Staff</h2>
+            <div class="community-grid">
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="community-page" id="members">
+            <h2>Members</h2>
+            <div class="community-grid">
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="community-page" id="competitions">
+            <h2>Build competitions</h2>
+            <p>Friendly building challenges are planned for the SMP.</p>
+            <div class="community-grid">
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+                <div class="community-card">
+                    <img class="image-placeholder" alt="">
+                    <p>Text</p>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <a class="back-to-top" href="#site-top">Back to top</a>
+
     <script>
         /* --------------------------------
            Page navigation
@@ -624,20 +994,28 @@
 
         const getElement = (selector) => document.querySelector(selector);
         const getAll = (selector) => document.querySelectorAll(selector);
+        let activePage = pages.includes(location.hash.substring(1))
+            ? location.hash.substring(1)
+            : "home";
 
         function showPage() {
-            let currentPage = location.hash.substring(1);
+            const currentHash = location.hash.substring(1);
+            const communitySelected = currentHash === "community";
 
-            if (!pages.includes(currentPage)) {
-                currentPage = "home";
+            if (pages.includes(currentHash)) {
+                activePage = currentHash;
             }
 
-            getAll("section").forEach((section) => {
-                section.hidden = section.dataset.p !== currentPage;
+            getAll("main > section[data-p]").forEach((section) => {
+                section.hidden = section.dataset.p !== activePage;
             });
 
             getAll(".top a").forEach((link) => {
-                if (link.hash === `#${currentPage}`) {
+                const activeHash = communitySelected
+                    ? "#community"
+                    : `#${activePage}`;
+
+                if (link.hash === activeHash) {
                     link.setAttribute("aria-current", "page");
                 } else {
                     link.removeAttribute("aria-current");
@@ -649,12 +1027,48 @@
 
         showPage();
 
+        const scrollThreshold = 180;
+
+        function updateScrollTheme() {
+            document.body.classList.toggle(
+                "scrolled",
+                window.scrollY > scrollThreshold
+            );
+        }
+
+        window.addEventListener("scroll", updateScrollTheme, { passive: true });
+        updateScrollTheme();
+
+        if ("IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+                    entry.target.classList.add("is-visible");
+
+                });
+            }, {
+                rootMargin: `0px 0px -${Math.round(window.innerHeight * 0.72)}px 0px`,
+                threshold: 0.01
+            });
+
+            getAll(".community-page").forEach((section) => {
+                revealObserver.observe(section);
+            });
+        } else {
+            getAll(".community-page").forEach((section) => {
+                section.classList.add("is-visible");
+            });
+        }
+
 
         /* --------------------------------
            SMP countdown
         -------------------------------- */
 
-        const openingDate = new Date(2027, 0, 5);
+        const openingDate = new Date("2027-01-05T12:00:00+01:00");
 
         function updateCountdown() {
             const now = new Date();
